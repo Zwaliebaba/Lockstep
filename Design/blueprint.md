@@ -142,6 +142,21 @@ can occupy a shorter interval for players. Any compression must preserve the rel
 movement, communication, and production. Exact match length, clock scale, and order cadence are
 open questions.
 
+The recommended direction is a slowly advancing shared universe in which players issue orders
+asynchronously. Journeys, production, and local operations continue while a player is away.
+Instructions take effect when they reach the relevant operation and their conditions allow it.
+This gives each commitment its own timing instead of requiring every society to act at a common
+deadline.
+
+Discrete updates can make progress readable without becoming mandatory order deadlines. A digest
+or a notification can arrive on a predictable schedule while the events it describes follow
+their own physical timing. The clock model and the rhythm of human visits are separate choices.
+
+Shared order windows remain an alternative if they materially improve fairness or reduce the
+pressure to keep checking. Their cost is an extra wait unrelated to a journey, construction, or
+communication. The choice should be tested against the intended pace and the ability to leave
+a society running safely between visits.
+
 The game must let a player make a useful decision in an ordinary visit, understand what they have
 left in motion, and leave with a plan. Long periods in which nothing can be influenced are a
 design problem, even when the underlying journey is plausible. Planning, negotiation, and local

@@ -58,6 +58,12 @@ The owner has settled the direction and player scale. Exact propulsion, resource
 starting equipment, clock scale, order cadence, combat rules, and victory conditions remain open.
 The revised blueprint develops design intent and examples within that distinction.
 
+The owner's follow-up asks whether a common order lock is still needed. The blueprint recommends
+a slowly advancing shared universe with asynchronous player orders, distinguishing event timing
+from the rhythm of human visits. Shared order windows remain an alternative to test for fairness
+and attention demands. This is a working recommendation; the exact clock and order cadence are
+not selected by this ADR.
+
 ## Consequences
 
 Supply and transport become part of the intended economy. A trade relationship must account for
