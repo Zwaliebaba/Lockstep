@@ -1,6 +1,6 @@
 # SOLAR-01 — Migrate to a society within one solar system
 
-**Status:** Proposed execution plan. No implementation stage in this plan is complete.
+**Status:** Stage 0 baseline verified. The [Stage 0 review and Stage 1 acceptance criteria](SOLAR-01-Stage-0.md) record the proposed contracts and outstanding owner choices. Implementation has not started.
 **Assessment date:** 2026-12-03.
 **Source baseline:** [main at 95ce06404040ce9f7886e8c63df0748e559f1b91](https://github.com/Zwaliebaba/Lockstep/commit/95ce06404040ce9f7886e8c63df0748e559f1b91).
 **Design authority:** [Blueprint](../blueprint.md), [ADR-115](../ADR/ADR-115-a-small-society-grows-within-one-solar-system.md).
@@ -493,6 +493,6 @@ Measure long-horizon replay, memory/history growth, catch-up latency, publicatio
 readability before enlarging the scenario. Report the scenario and measurement method with every
 result. There is no supported performance claim for the new model yet.
 
-**First implementation session:** complete Stage 0's numerical/time/starting-society decisions
-and baseline verification, then build Stage 1's headless reference journey. Leave the existing
+**First implementation session:** use the [Stage 0 review](SOLAR-01-Stage-0.md) and the agreed
+physical and time contracts to build Stage 1's headless reference journey. Leave the existing
 playable prototype available until the new civilian slice earns the switch.
