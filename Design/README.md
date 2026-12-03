@@ -25,6 +25,8 @@ future design. Their engineering invariants continue to apply until explicitly s
 
 ## 1. The baseline this game is designed against
 
+The future mobile C2 presentation target is documented in [visual design](visual-design.md), [UI design system](ui-design-system.md) and [mobile UX](mobile-ux.md). The existing desktop engineering baseline below remains unchanged pending a platform ADR.
+
 These are settled. They are not preferences to be re-litigated in a session; changing one is an ADR and an owner decision, in that order.
 
 | | Decision |
