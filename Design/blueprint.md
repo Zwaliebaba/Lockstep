@@ -265,6 +265,8 @@ physically committed. Reputation and the reactions of other societies give betra
 
 ## 9. What the player reads and orders
 
+The proposed portrait-first military C2 presentation is specified in [visual design](visual-design.md), [UI design system](ui-design-system.md) and [mobile UX](mobile-ux.md). These describe the future experience, not a change to the current Windows implementation or the simulation rules.
+
 The primary surface is an operations digest: what changed, what it means, and which decisions
 deserve attention. Threats, shortages, failed assumptions, and approaching commitments take
 priority. Routine activity is summarized so a growing society remains readable.

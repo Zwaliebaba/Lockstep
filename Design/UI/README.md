@@ -1,5 +1,7 @@
 # LockStep: Universe — the client's screens
 
+For the future solar-system mobile presentation, see [visual design](../visual-design.md), [UI design system](../ui-design-system.md) and [mobile UX](../mobile-ux.md). This directory continues to record the existing Windows prototype and its captures.
+
 What the client shows, screen by screen, and how far each screen is built. The design arrived on
 2026-09-11 as a UI handoff — eight mockups at 1280×720, guidelines, a per-screen spec and a work
 plan ("v2", superseding the v1 `Design/Screens/`). Most of it has since been built, some of it
