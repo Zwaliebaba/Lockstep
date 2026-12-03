@@ -1,6 +1,6 @@
 # SOLAR-01 — Migrate to a society within one solar system
 
-**Status:** Proposed execution plan. No implementation stage in this plan is complete.
+**Status:** Stage 0 baseline verified. The [Stage 0 review and Stage 1 acceptance criteria](SOLAR-01-Stage-0.md) record the proposed contracts and confirmed gameplay choices. Implementation has not started.
 **Assessment date:** 2026-12-03.
 **Source baseline:** [main at 95ce06404040ce9f7886e8c63df0748e559f1b91](https://github.com/Zwaliebaba/Lockstep/commit/95ce06404040ce9f7886e8c63df0748e559f1b91).
 **Design authority:** [Blueprint](../blueprint.md), [ADR-115](../ADR/ADR-115-a-small-society-grows-within-one-solar-system.md).
@@ -296,8 +296,9 @@ reported state follows the communication model; a current position derived from 
 is labelled as a prediction. Server admission of a player's request is distinct from the
 in-world confirmation that a remote vessel received or executed it.
 
-Introduce an event/report stream with stable identities and a reconnect cursor. Retention and
-aggregation reflect meaningful time away and consequence, rather than eight simulation ticks.
+Introduce an event/report stream with stable identities and a reconnect cursor. Retain each
+seat's delivered reports for the whole match. Aggregate routine events into a digest and let the
+player page through the underlying dated reports, including reports read on earlier visits.
 Persist or deterministically reconstruct the report history needed after server restart; keeping
 it only in memory would lose the returning player's account of events.
 
@@ -333,7 +334,7 @@ restart. A frozen client may animate dated predictions for presentation, but can
 knowledge or authorize actions.
 
 **Human gate before warfare:** a small trusted group can understand and complete the expansion
-flow, explain its opportunity cost, and leave it running overnight. Test both an accelerated
+flow, explain its opportunity cost, and leave it running for 48 real hours. Test both an accelerated
 session and the intended pace. If waiting produces no useful anticipation or delegation fails,
 revise the loop and clock before adding combat content.
 
@@ -475,7 +476,7 @@ changes that actually alter those contracts.
 | ADR-025: byte-shaped simulation boundary | Preserve opacity and dependencies; revise the turn-specific methods |
 | ADR-026: schedule | Preserve injected time and complete progression; replace player-lock timing |
 | ADR-028 and ADR-050: roles and client separation | Retain for the testbed; record mobile-specific changes before implementation |
-| ADR-044: returning-player history | Replace tick-count retention with report identities, cursors, and a useful time horizon |
+| ADR-044: returning-player history | Replace tick-count retention with report identities, cursors, and full-match access to dated reports |
 | ADR-049: serialization | Reuse bounded-record mechanisms; add explicit version contracts |
 | ADR-051 and phase-zero presets | Replace presets with scenarios that preserve the new model at different clock scales |
 
@@ -487,12 +488,12 @@ for a restart scenario, and a passing replay hash is not a test of physical accu
 The additional essential scenarios are equal-time event ordering, late cancellation, duplicate
 submission after lost acknowledgement, restart with instructions in transit, failure during store
 replacement, an unobserved maneuver absent from the wire payload, supply interruption, and an
-overnight absence governed by local instructions.
+48-hour real-world absence governed by local instructions.
 
 Measure long-horizon replay, memory/history growth, catch-up latency, publication cost, and visual
 readability before enlarging the scenario. Report the scenario and measurement method with every
 result. There is no supported performance claim for the new model yet.
 
-**First implementation session:** complete Stage 0's numerical/time/starting-society decisions
-and baseline verification, then build Stage 1's headless reference journey. Leave the existing
+**First implementation session:** use the [Stage 0 review](SOLAR-01-Stage-0.md) and the agreed
+physical and time contracts to build Stage 1's headless reference journey. Leave the existing
 playable prototype available until the new civilian slice earns the switch.
