@@ -18,6 +18,8 @@ A general gravity integrator can represent many bodies, arbitrary thrust and enc
 
 ## Decision
 
+**Gameplay direction confirmed by the owner on 2026-12-03.** For the first playable freight route, departure commits the ship to its destination. The player can reconsider while the ship is waiting for its window.
+
 For the headless milestone, use a planar, prograde, primary-centred inertial frame. Facilities co-move with their circular host orbits. A journey stays in one frame. Select a departure window by advancing the two bodies to a phase at which the destination will be opposite the departure point after half a transfer ellipse. Evaluate the ship along that ellipse. On arrival, the second impulse matches the destination's **velocity**. Support outward and inward trips. Requesting departure out of phase yields the next feasible window within the planning horizon or a reason it cannot be scheduled.
 
 Use ideal impulses for this fixture. Quote both burns in advance and reserve their sum against the vessel's available delta-v at its certified loaded mass. Consume each allocation at its burn. Keep cargo mass, payload capacity and maneuver reserve as separate quantities. A vessel with too little reserve or excessive cargo stays at its origin. Replanning before departure releases unspent allocations. Once underway the committed arrival burn remains reserved. The first planner offers no mid-course diversion.
@@ -36,4 +38,4 @@ Stage 1 adds a headless GameLogic path under R16. The graph prototype continues 
 
 ## Open questions
 
-Engineering recommends this bounded freight model for the slice. Does choosing a window and committing to both burns provide the desired player agency, or should the first playable journey include an expensive change en route? That choice determines whether the planner needs another trajectory family.
+Extension to other vessel types and propulsion systems remains a later design choice. The numeric model and tolerances for the Stage 1 tests are engineering proposals.

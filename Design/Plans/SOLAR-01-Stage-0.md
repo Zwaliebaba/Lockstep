@@ -1,6 +1,6 @@
 # SOLAR-01 Stage 0 — Baseline and first playable contracts
 
-**Review date:** 2026-12-03. **Status:** Baseline verified. Six proposed decisions are ready for review. Stage 1 is the headless journey. The first playable milestone is Stage 5, where a player can leave a society running and return to see whether its outpost was supplied.
+**Review date:** 2026-12-03. **Status:** Baseline verified. The owner confirmed the first playable gameplay choices. Six engineering records remain Proposed. Stage 1 is the headless journey. The first playable milestone is Stage 5, where a player can leave a society running and return to see whether its outpost was supplied.
 
 ## Preserved baseline
 
@@ -28,13 +28,22 @@ The baseline still uses authored lane costs, a replaceable pending turn per seat
 | Stage 4 | [121 — Reports and local authority](../ADR/ADR-121-deliver-dated-reports-to-local-controllers.md) | Report arrival and local knowledge give the server a testable visibility boundary. |
 | Stage 3 | [122 — Compatibility and durability](../ADR/ADR-122-acknowledge-durable-inputs-before-execution.md) | A dedicated server can recover acknowledged commands before execution and reject incompatible matches intact. |
 
-### Choices for the game owner
+### Owner decisions for the first playable version
 
-1. **First voyage.** Would you want the player to commit to a departure and arrival window, or be able to spend scarce reserve to redirect a freighter already underway? The recommendation for the first slice is a committed freight run. The latter choice expands Stage 1's planner and needs another reference journey.
-2. **Pace and absence.** When a new player arranges their first delivery, should they see it in the same visit, on a later visit that day, or the next day? How long should routine operations cope between visits? At 1:1 the near fixture spends about 1 h 56 min in flight and can wait about six more hours for a window. An 8:1 comparison puts the flight at about 14½ real minutes. Test the chosen experience in Stage 5 before fixing the live scale. A six-hour player lock is unnecessary in either case.
-3. **Opening dependency.** Is the first hard choice spending the only hauler on expansion, or securing essentials through another society? The proposed start guarantees essentials at home and makes the first outpost dependent on transport. The alternative changes Stage 2's starting assets and could require diplomacy earlier.
+Confirmed by the game owner on 2026-12-03. These choices define the experience against which the proposed contracts will be tested.
 
-Engineering can implement the time representation, numeric bounds, deterministic order and reference fixture independently of the live pace or final resource quantities. Owner review of the freight model determines whether the Stage 1 scope below is sufficient. Opening balance and normal absence targets remain product decisions. Stage 0's decision gate is open pending disposition of the relevant proposals. ADR-116 is still proposed. Record acceptance through the repository's ADR process.
+| Player situation | Decision |
+|---|---|
+| Starting a society | One orbital settlement covers essentials locally. One freight-capable ship is available for expansion. |
+| Ordering the first delivery | Aim for arrival on a later visit the same day. Count the wait for the departure window as part of the player's wait. |
+| Giving a freighter a destination | The itinerary can be revised before departure. Once the ship departs, the destination is committed. |
+| Leaving for a weekend | Routine supply and production under standing orders should operate for 48 real hours without human intervention. |
+| Finding a shipment short | Wait safely and report. Ask before changing the shipment. |
+| Alerting the player | Interrupt only for a reported, time-sensitive threat to people or a settlement's essentials. Routine exceptions belong in the digest. |
+| Returning to the game | Make the seat's dated reports available for the whole match, including after reconnect and server restart. |
+| Resuming after a server-wide outage | Catch up elapsed time in the civilian prototype. Revisit competitive-season rules later. |
+
+ADR-116 and the six engineering contracts remain Proposed. Clock scale, recipe quantities and numeric tolerances retain their status as proposals or test inputs. The gameplay question affecting Stage 1 is resolved. Review the physical and time contracts before implementing the headless journey.
 
 ## Reference journeys
 
@@ -67,9 +76,16 @@ Run these as headless GameLogic tests under Debug and Release. The fixture numbe
 | Moving endpoint and coast | Depart at epoch in both cases. Evaluate the midpoint at the nearest representable millisecond. Position error is at most 50 m near and 2 km far there and at rendezvous. Compare ship and destination at the same time **before** attaching them. After the arrival burn, relative speed is at most 0.05 m/s. An endpoint position evaluated only at departure fails this case. |
 | Causality | Before the tabulated arrival millisecond the ship is still in transit. At that instant it is arrived and has consumed both burns exactly once. Advancing to the same instant again changes nothing. Reports or UI refreshes cannot advance the world. |
 | Budget and failure | A near ship starting with 1,200,000 mm/s has 51,176 mm/s free after both burns are committed and retains that much after arrival. A budget of 1,148,823 mm/s is one unit short and must fail without any debit. Reject an overloaded manifest and an out-of-domain frame or horizon without changing the prior state. |
-| Missed window and return | Ask for departure a second after the epoch window. Quote the next outward window, within one second of the independently calculated time, and re-evaluate the moving target at the quoted arrival. On an inward journey verify the reversed burn magnitudes, return phase and co-moving arrival. A request to change course with no supported maneuver returns a reason. |
+| Missed window and return | Ask for departure a second after the epoch window. Quote the next outward window, within one second of the independently calculated time, and re-evaluate the moving target at the quoted arrival. On an inward journey verify the reversed burn magnitudes, return phase and co-moving arrival. Before departure, cancel the journey and verify the allocation is released. After departure, request another destination even with spare reserve. Verify the destination, arrival burn allocation and arrival time stay intact and the player receives a reason. |
 | Ordering and replay | Force equal-time arrival, local reservation and observation. The reservation sees delivered stock and the subsequent observation sees the committed result. Stage 1 may use synthetic events for this check. Compare one advance, advances split across event boundaries, and a run with extra position queries. Canonical times, IDs, trajectories, free/committed reserve, pending queue and final hash agree byte for byte in both configurations. |
 | Limits and drift | Check both endpoint radii, maximum epoch, overflow-prone input and an arrival beyond the horizon. Sample circular positions at epoch, one day, 365 days and 730 days against the analytic ephemeris using the same spatial tolerances. Supply the intermediate range/error analysis and a result for each reference case before enabling the new path. Exercise an exact-capacity load, a negative mass and a reserve above the fixture limit. |
 | Existing game | Keep the named graph scenario passing. Stage 1 changes are confined to the headless domain, its project registration and verification. Record the new reference results alongside the baseline in the implementation PR. |
 
-After Stage 1, Stage 2 proves the cargo and industry loop, Stage 3 proves durable admission and restart, and Stage 4 proves delayed knowledge. Stage 5 joins those into the playable test: a human starts an outpost shipment, leaves standing instructions, disconnects, and returns after a dedicated-server restart to a dated account of deliveries, stocks and any exception. [Migration stages and exit gates](SOLAR-01-Migration.md)
+## Civilian playtest after Stage 1
+
+- **Opening and pace (Stages 2 and 5).** Give the player the agreed starting settlement and one available route freighter. Record the real times of the order, window, departure, arrival and return visit. The player should find the first delivery completed on a later visit the same day. Count waiting at the origin when evaluating the clock scale.
+- **Weekend away (Stages 2–5).** Leave a routine, adequately provisioned route running under standing orders for 48 real hours at the candidate live pace. Verify repeat deliveries and production on return. Run a second case with a shortage. The crew should hold safely, report the exception and await authorization before changing the load.
+- **Digest and alerts (Stages 4 and 5).** A routine shortage appears in the digest. If delayed evidence shows the shortage has become a time-sensitive threat to essentials or people, the player receives an alert once the report reaches headquarters. Check both cases from the disconnected player's perspective.
+- **Recovery (Stages 3–5).** Interrupt a dedicated server while a delivery is pending. On resume compare the caught-up outcome with uninterrupted play. Reconnect and page back to the earliest entitled report in the match, including previously read reports. Verify that pending reports appear only on delivery and each report appears once in its seat's history.
+
+[Migration stages and exit gates](SOLAR-01-Migration.md)

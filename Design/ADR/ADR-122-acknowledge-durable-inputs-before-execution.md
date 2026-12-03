@@ -18,6 +18,8 @@ Saving only executed actions is compact and loses acknowledged future work on re
 
 ## Decision
 
+**Gameplay direction confirmed by the owner on 2026-12-03.** A returning player can review their seat’s dated reports from the entire match. Preserve or deterministically reconstruct authorized history across a dedicated-server restart, including reports older than the most recent reconnect cursor. Page results by stable cursor and keep requests bounded. The cursor marks reading progress and does not expire older reports.
+
 Create new solar matches with an explicit new store format, wire protocol version and pinned scenario/model/rules identities. Validate all versions, lengths and seat bindings before admission. Reject incompatible peers and stores with a reason. Keep the graph build and original stores retrievable together. Opening an old store with the new model must leave its bytes intact.
 
 For dedicated resume, durably record the clock anchors, authoritative input order, command identity and payload, dedupe result and committed horizon needed to reproduce receipts. Install the accepted input and its scheduled delivery as one replayable transaction before replying. Replay derives local allocations, mission progress, delivered reports and the pending queue. Canonical verification includes those fields as well as positions and stocks. A duplicate after reconnect recovers the first outcome. A reply can be lost after a successful commit.
@@ -36,4 +38,4 @@ Stage 3 needs an explicit R13 amendment for accepted inputs replacing locked-tur
 
 ## Open questions
 
-Choose history retention for a normal player absence through the civilian playtest. Keep deduplication identities for the match lifetime in the first implementation.
+Measure full-match history size and replay cost with the agreed retention before selecting storage optimizations. Keep request deduplication identities for the match lifetime in the first implementation.

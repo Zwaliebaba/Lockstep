@@ -18,6 +18,8 @@ Replaceable batches make editing a turn simple. Individually identified actions 
 
 ## Decision
 
+**Gameplay direction confirmed by the owner on 2026-12-03.** If the authorized shipment cannot be filled, the crew waits safely and sends a dated report. Changing the authorized shipment requires fresh player instructions. Once the ship departs, its destination is committed under [ADR-117](ADR-117-plan-civilian-transfers-between-moving-orbits.md). A reported shortage may safely remain unresolved while the player is away.
+
 Identify a request by match, seat and client-generated request ID. Validate the authenticated or session-bound issuing seat as supported by the host, schema, bounds and authority to issue the request. Store its payload identity, admission sequence and receipt. An identical retry returns the prior receipt and latest authorized status. Reusing the ID with different content is a conflict. An acknowledgement of admission says the instruction entered the delivery queue.
 
 At delivery the local controller revalidates current ownership, mission preconditions and available stocks, capacity and reserves. Atomically claim all required local resources in stable order or record a local rejection with no partial claim. Include already reserved and consumed quantities in availability. Move stock between available, reserved, aboard, consumed and delivered exactly once. A completed cargo delivery credits only its destination. A queued recurrence receives a distinct activation identity for each occurrence. Return outcomes to headquarters through dated reports.
@@ -34,4 +36,4 @@ Stage 2 can exercise the local ledger headlessly. Stage 3 changes the server int
 
 ## Open questions
 
-Which condition should prompt a local controller to seek human approval for an alternative? The first supply mission can use a simple hold-and-report policy while that experience is tested.
+The interface for issuing revised instructions and the balance of cargo quantities remain to be tested.

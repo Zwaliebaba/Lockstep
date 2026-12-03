@@ -40,14 +40,13 @@ societies, with enough room for trade, rivalry, and shifting coalitions.
 ## 2. Starting small
 
 The player controls a society. Its settlements, people, industry, and fleets are parts of the same
-responsibility. At the beginning that society is small: a settlement, modest productive capacity,
-limited reserves, and a few useful vessels. Its exact starting location and equipment are open
-design choices.
+responsibility. In the first playable version the society starts in one orbital settlement with
+modest industry, limited reserves, and one freighter available for expansion. Home can provide
+its inhabitants' essentials. Establishing an outpost creates the first regular demand on that
+freighter.
 
-The starting settlement must have a credible means of supporting its inhabitants while it grows.
-Its industrial base must be sufficient to expand, or it must have access to trade for capabilities
-it lacks. The opening should make those dependencies understandable without demanding that a
-beginner solve an entire industrial supply chain.
+Later expansion can depend on trade for materials or capabilities the society lacks. The opening should make
+those dependencies understandable without demanding that a beginner solve an entire industrial supply chain.
 
 Early choices compete for capacity the player can recognize. A transport sent to establish an
 outpost cannot simultaneously supply another settlement. A vessel under construction occupies
@@ -100,7 +99,9 @@ often routes are useful, and how much freedom a ship retains after departure.
 
 A journey depends on where its destination will be when the vessel arrives. Available departure
 times, travel duration, cargo, and maneuver reserves shape the practical choices. Reversing an
-order cannot instantly reverse a vessel's motion or recover resources already spent.
+order cannot instantly reverse a vessel's motion or recover resources already spent. On the first
+playable freight route, the destination becomes final at departure. The wait for a window gives
+the player time to reconsider before the freighter leaves.
 
 Useful trajectories, fuel sources, repair facilities, and transport infrastructure give the map
 its geography. Routes can be represented simply, but their usefulness must arise from physical
@@ -140,7 +141,8 @@ construction give players time to anticipate events and consider responses.
 Simulated time and real time are separate design choices. A journey lasting weeks in the setting
 can occupy a shorter interval for players. Any compression must preserve the relative timing of
 movement, communication, and production. Exact match length, clock scale, and order cadence are
-open questions.
+open questions. The first delivery should arrive on a later visit the same day. The player's wait
+starts when they issue the order and includes the time spent waiting for a departure window.
 
 The recommended direction is a slowly advancing shared universe in which players issue orders
 asynchronously. Journeys, production, and local operations continue while a player is away.
@@ -149,8 +151,9 @@ This gives each commitment its own timing instead of requiring every society to 
 deadline.
 
 Discrete updates can make progress readable without becoming mandatory order deadlines. A digest
-or a notification can arrive on a predictable schedule while the events it describes follow
-their own physical timing. The clock model and the rhythm of human visits are separate choices.
+can collect routine exceptions for the next visit. An alert between visits is reserved for a
+dated report of a time-sensitive threat to people or a settlement's essentials. A returning
+player can review their society's delivered reports from the whole match.
 
 Shared order windows remain an alternative if they materially improve fairness or reduce the
 pressure to keep checking. Their cost is an extra wait unrelated to a journey, construction, or
@@ -169,13 +172,15 @@ have changed. The player needs to know which instructions are active and which a
 transit.
 
 Routine supply and production need delegation as the society grows. A recurring operation should
-ask for attention when its assumptions change, such as a shortage, a disrupted route, or a new
-threat. Growth should increase strategic responsibility without multiplying routine taps.
+report changes to its assumptions. If a freighter cannot fill an authorized shipment, its crew
+waits safely and reports the shortage. Changing that shipment requires the player's approval.
+Growth should increase strategic responsibility without multiplying routine taps.
 
 Sleep and work must be compatible with competent play. The game cannot depend on a human being
 online for the final seconds of an encounter. Warning, standing instructions, and clearly
-communicated commitments must support useful play across time zones. The precise rules for
-extended absence remain to be designed against that requirement.
+communicated commitments must support useful play across time zones. A player should be able
+to leave a provisioned society running under standing orders for a weekend of 48 real hours.
+A player returning after a shortage should be able to see what stopped, when, and why.
 
 ## 6. Settlements, industry, and supply
 
@@ -330,7 +335,7 @@ are expensive to reverse. Their value is the decisions they create.
 Playtests should establish whether players understand why a journey is costly, whether early
 expansion feels consequential, and whether anticipation produces interest between visits. They
 must also reveal whether smaller societies retain useful choices, strangers find reasons to
-cooperate, and people can leave the game overnight without feeling compelled to monitor it.
+cooperate, and people can leave routine operations running for a weekend without feeling compelled to monitor them.
 
 An accelerated session can reveal confusing choices and broken incentives. The intended pace
 needs its own test, because only time between visits can establish whether waiting creates
@@ -341,14 +346,14 @@ anticipation, boredom, or an obligation to keep checking.
 The direction is settled: a society starts small within one solar system, and physical constraints
 give its growth and conflicts their pace. The following choices still need concrete rules:
 
-- **Starting conditions and setting.** Where the first settlement is, what it can produce, what
-  support it depends on, and why the player societies are independent actors.
+- **Starting conditions and setting.** Which orbit contains the first settlement, what it can produce
+  beyond essentials, and why the player societies are independent actors.
 - **Technology and travel.** Propulsion assumptions, practical journey lengths, maneuver limits,
   and how orbital opportunities are presented.
 - **Economy.** The resource categories, minimum viable industrial base, transport requirements,
   maintenance, and degree of settlement detail.
-- **Time and attention.** Simulated time per real day, order cadence, command delays, notification
-  policy, expected session length, and treatment of extended absence.
+- **Time and attention.** Simulated time per real day, order cadence, command delays, expected session
+  length, signs that essentials are at risk, and treatment of extended outages in competitive seasons.
 - **Observation and prediction.** Detection limits, identification, shared information, and how
   confidence and the age of a report affect its presentation.
 - **Delegation.** Which standing instructions a player can express, which recurring operations

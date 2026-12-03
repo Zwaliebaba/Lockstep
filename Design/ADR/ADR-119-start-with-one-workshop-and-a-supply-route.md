@@ -18,6 +18,8 @@ An opening dependent on inter-society trade creates diplomacy immediately and ti
 
 ## Decision
 
+**Gameplay direction confirmed by the owner on 2026-12-03.** The player begins in one orbital settlement that covers its own essentials, with one route-capable freighter available for expansion.
+
 Propose a fixed civilian fixture with one inhabited orbital settlement, one workshop slot, a depot, a freight vessel and a local utility craft that cannot carry route cargo. Home covers its population's essentials and can replenish supplies and maneuver reserves locally. Track two cargo stocks, construction material and supplies, in kilograms. Workshop time, payload capacity and maneuver reserve are separate constraints.
 
 Use these authored fixture values to make the competing investments testable. Home opens with 100 kg of material and 40 kg of supplies. One outpost kit consumes 60 kg of material and weighs 60 kg. A workshop expansion consumes 60 kg of material. Each occupies the only slot for one simulated hour. The hauler carries 100 kg and has 2,400 m/s of usable delta-v when serviced at home. It can carry the kit and 40 kg of supplies together. Start construction locally or reserve the same stock for a kit. Only one of those two commitments can succeed immediately.
@@ -34,4 +36,4 @@ Stage 2 introduces local stock ledgers, cargo and workshop reservations. These q
 
 ## Open questions
 
-Should a player start in orbit with home-produced essentials and one route-capable freighter? A surface start, a second freighter or a trade-dependent necessity changes which first commitment feels risky. Settle this before tuning the playable opening.
+Stock quantities, recipes, supplementary craft and the opening orbital location within the system still need playtesting.
