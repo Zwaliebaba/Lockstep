@@ -13,6 +13,14 @@ The split is worth stating plainly, because putting a rule in the wrong one is h
 
 **Read AGENTS.md every session. Read the part of `Design/` your task touches, before you start.**
 
+**The gameplay target is [`blueprint.md`](blueprint.md).** It describes design intent: a society
+starting small in one solar system, with physics shaping growth, information, and conflict.
+It is a game design document, separate from implementation status and engineering history.
+[ADR-115](ADR/ADR-115-a-small-society-grows-within-one-solar-system.md) records this direction
+and its relationship to the existing prototype. Earlier gameplay ADRs and plans remain records
+of that prototype; where their gameplay targets conflict, the blueprint takes precedence for
+future design. Their engineering invariants continue to apply until explicitly superseded.
+
 ---
 
 ## 1. The baseline this game is designed against
@@ -62,11 +70,10 @@ cite it by the old name and are left as they are, for the reason given above. `D
 is no longer a handoff but the record of the client's screens as built, status per screen.
 
 **The one-pager and the prototype test plan are in `Archive/`**, at the same names, since
-2026-09-13. `blueprint.md` carries both forward — the rules in its §3, the playtest phases and
-their hypotheses in its §5 — and is the live design record; the two archived files are the longer
-statement of what they cover, and nothing in `Archive/` is authoritative. ADR-035 and both plans
-in `Plans/` cite them at their old paths and are left as they are, for the reason given above,
-and because what a plan was written against is a fact about the day it was written.
+2026-09-13. They describe the earlier gameplay direction. The blueprint owns the current design
+intent, including the experience to validate and the questions still open. Earlier citations to
+those documents or to old blueprint sections describe the design at the time of the citation;
+the corresponding text remains available in repository history.
 
 **`4X-03-PhaseZero.md` is in `Archive/`**, since 2026-09-13, the day it was written and the day it
 was finished. Its §8 records what running it found, including two defects nobody planned for; the
