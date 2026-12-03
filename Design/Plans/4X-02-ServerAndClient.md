@@ -1,5 +1,10 @@
 # 4X-02 — The server, the client and the network
 
+**Scope:** Implementation record for the graph prototype. Future work toward the solar-system
+design follows [SOLAR-01](SOLAR-01-Migration.md). This record remains useful for existing behavior
+and engineering invariants; its turn-specific contracts are replaced only by explicit decisions
+in the migration.
+
 **Status:** **Done 2026-09-11**, with one thing outstanding that this tree cannot do: six people on six machines. **§7 (2026-09-12) records what was built since, including all six items §3 said Phase 0 still needed.** Everything up to that is built and tested. Written properly 2026-09-11. When it was written, `4X-01` had just
 closed Stage A and the shapes this plan is specified against had become facts. **Both owner decisions are taken** (2026-09-11):
 persistence is ADR-024, and `MatchState::Owner` widens to twelve authored colours, so nothing blocks

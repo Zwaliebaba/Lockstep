@@ -21,6 +21,12 @@ and its relationship to the existing prototype. Earlier gameplay ADRs and plans 
 of that prototype; where their gameplay targets conflict, the blueprint takes precedence for
 future design. Their engineering invariants continue to apply until explicitly superseded.
 
+**Migration work is planned in [SOLAR-01](Plans/SOLAR-01-Migration.md).** It assesses the current
+codebase and recommends staged replacement of the game model within the existing architecture;
+[ADR-116](ADR/ADR-116-replace-the-game-model-within-the-existing-architecture.md) records the
+alternatives and recommendation. The plan is separate from the blueprint and does not imply
+that the new model is implemented or that its unresolved mechanics have been selected.
+
 ---
 
 ## 1. The baseline this game is designed against

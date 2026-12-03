@@ -1,5 +1,9 @@
 # 4X-01 — The loop, headless: a galaxy, a tick, and everything that resolves in it
 
+**Scope:** Implementation record for the graph prototype. Future work toward the solar-system
+design follows [SOLAR-01](SOLAR-01-Migration.md). This record remains useful for existing behavior
+and engineering invariants; its gameplay checklist does not define the new target.
+
 **Status:** **Stage A complete, 2026-09-11.** Written 2026-09-10 against `space-4x-one-pager-v10.md`
 (v0.7) and `space-4x-prototype-test-plan.md` (v0.4). Steps 0–6 done 2026-09-10, steps 7–10 on
 2026-09-11. Every row of §7 has a step and a test name; §3's ADRs are written.
